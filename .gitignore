@@ -35,3 +35,9 @@ _cover_render/
 _keyframe_render/
 _optimized_render/
 _report_render/
+
+# Homework QA / render cache (kept on disk, not versioned)
+.report2_qa/
+
+# Classroom demo PPT build cache
+小熊猫走网格课堂演示/.ppt_build/
