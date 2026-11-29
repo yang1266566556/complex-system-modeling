@@ -1,0 +1,24 @@
+{
+  "algorithm": "SA",
+  "problem": "rastrigin",
+  "seed": 42,
+  "parameters": {
+    "budget": 3630,
+    "record_interval": 30,
+    "initial_temperature": 3.0,
+    "final_temperature": 0.0001,
+    "step_start": 0.4,
+    "step_end": 0.0001
+  },
+  "tolerance": 0.001,
+  "best_position": [
+    -3.4844119690014e-05,
+    0.9949630149900539
+  ],
+  "best_value": 0.9949593017631528,
+  "absolute_error": 0.9949593017631528,
+  "first_hit_evaluations": null,
+  "success": false,
+  "evaluations": 3630,
+  "elapsed_seconds": 0.6467875000003005
+}

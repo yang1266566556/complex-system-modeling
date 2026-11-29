@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "epochs": 5000,
+  "learning_rate": 0.03,
+  "train_count": 320,
+  "test_count": 80,
+  "initial_standardized_mse": 1.8374201481050918,
+  "final_standardized_mse": 0.011600173427336467,
+  "test_mae": 0.5596608493335362,
+  "test_rmse": 0.7198814210878912,
+  "test_r2": 0.9865973107457958,
+  "data_source": "教学模拟数据，公式见 generate_data；并非课件未提供的原始数据"
+}

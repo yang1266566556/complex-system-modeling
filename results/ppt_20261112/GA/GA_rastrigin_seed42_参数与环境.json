@@ -1,0 +1,19 @@
+{
+  "parameters": {
+    "population": 30,
+    "budget": 3630,
+    "generations": 120,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.2,
+    "tournament_size": 3,
+    "elite_count": 2,
+    "sigma_start": 0.12,
+    "sigma_end": 0.002
+  },
+  "seed": 42,
+  "function": "rastrigin",
+  "tolerance": 0.001,
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:36:12) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.1",
+  "matplotlib": "3.11.1"
+}

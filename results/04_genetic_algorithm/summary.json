@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "population_size": 24,
+  "generations": 60,
+  "crossover_rate": 0.8,
+  "mutation_rate": 0.05,
+  "best_assignment": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+  ],
+  "loads": [
+    96,
+    96
+  ],
+  "baseline_loads": [
+    109,
+    83
+  ],
+  "improvement_fraction": 0.11926605504587157,
+  "theoretical_lower_bound": 96,
+  "exact_optimum": 96,
+  "exact_assignment": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "gap_to_optimum": 0
+}

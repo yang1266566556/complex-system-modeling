@@ -1,0 +1,26 @@
+{
+  "algorithm": "PSO",
+  "problem": "rastrigin",
+  "seed": 42,
+  "parameters": {
+    "population": 30,
+    "iterations": 120,
+    "budget": 3630,
+    "w_start": 0.9,
+    "w_end": 0.4,
+    "c1": 1.7,
+    "c2": 1.7,
+    "velocity_ratio": 0.2
+  },
+  "tolerance": 0.001,
+  "best_position": [
+    -8.191414813891198e-09,
+    -1.0517403194946718e-09
+  ],
+  "best_value": 1.4210854715202004e-14,
+  "absolute_error": 1.4210854715202004e-14,
+  "first_hit_evaluations": 1804,
+  "success": true,
+  "evaluations": 3630,
+  "elapsed_seconds": 0.030295900000055553
+}

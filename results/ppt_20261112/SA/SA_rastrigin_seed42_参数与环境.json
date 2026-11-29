@@ -1,0 +1,16 @@
+{
+  "parameters": {
+    "budget": 3630,
+    "record_interval": 30,
+    "initial_temperature": 3.0,
+    "final_temperature": 0.0001,
+    "step_start": 0.4,
+    "step_end": 0.0001
+  },
+  "seed": 42,
+  "function": "rastrigin",
+  "tolerance": 0.001,
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:36:12) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.1",
+  "matplotlib": "3.11.1"
+}

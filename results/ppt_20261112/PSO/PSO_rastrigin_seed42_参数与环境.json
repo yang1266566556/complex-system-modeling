@@ -1,0 +1,18 @@
+{
+  "parameters": {
+    "population": 30,
+    "iterations": 120,
+    "budget": 3630,
+    "w_start": 0.9,
+    "w_end": 0.4,
+    "c1": 1.7,
+    "c2": 1.7,
+    "velocity_ratio": 0.2
+  },
+  "seed": 42,
+  "function": "rastrigin",
+  "tolerance": 0.001,
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:36:12) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.1",
+  "matplotlib": "3.11.1"
+}

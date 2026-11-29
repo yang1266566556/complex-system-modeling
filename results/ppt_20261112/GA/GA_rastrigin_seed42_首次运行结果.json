@@ -1,0 +1,27 @@
+{
+  "algorithm": "GA",
+  "problem": "rastrigin",
+  "seed": 42,
+  "parameters": {
+    "population": 30,
+    "budget": 3630,
+    "generations": 120,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.2,
+    "tournament_size": 3,
+    "elite_count": 2,
+    "sigma_start": 0.12,
+    "sigma_end": 0.002
+  },
+  "tolerance": 0.001,
+  "best_position": [
+    -5.372753943333021e-07,
+    -2.346140168408973e-09
+  ],
+  "best_value": 5.7269744502264075e-11,
+  "absolute_error": 5.7269744502264075e-11,
+  "first_hit_evaluations": 614,
+  "success": true,
+  "evaluations": 3630,
+  "elapsed_seconds": 0.20947309999996833
+}
