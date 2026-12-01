@@ -440,7 +440,7 @@ def main(argv=None):
     parser.add_argument('--tolerance', type=float, default=0.001)
     parser.add_argument('--no-show', action='store_true', help='不打开动画窗口')
     parser.add_argument('--gif', action='store_true', help='额外导出 GIF，默认只保存 PNG 和数据')
-    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent.parent / 'results' / 'ppt_20261112' / ALGORITHM)
+    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent.parent / 'results' / 'ppt_algorithms' / ALGORITHM)
     args = parser.parse_args(argv)
     try:
         problem = make_problem(args.function)

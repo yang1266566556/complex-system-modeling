@@ -1,0 +1,9 @@
+scenario=baseline
+seed=1
+time=4200.0
+warmup=600.0
+finish=4200.0
+greens=50.0,30.0,25.0,35.0
+pedestrianRelease=30.0
+scale_m_per_drawing_unit=0.7604780535327945
+source=teaching assumptions; X-A approximately 600m supplied by user

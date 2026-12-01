@@ -1,0 +1,30 @@
+{
+  "updated_report": "D:\\yangz\\大三上\\虚实系统仿真与可视化\\T型交叉口交通仿真实验报告_刘阳_多种子修订.docx",
+  "backup": "D:\\yangz\\大三上\\虚实系统仿真与可视化\\第三层次结果资料_20261103\\结果整合前原稿.docx",
+  "before_sha256": "85d030176d54b809706feb25f98bc9ee77b04f3db121a4dc453a520fc35a19fc",
+  "after_sha256": "78effeadb896a03776d936c0fe1befff4ac773cf55eb62a467760553dd0f72fe",
+  "preserved_body_elements": 135,
+  "changed_existing_parts": [
+    "word/_rels/document.xml.rels",
+    "word/document.xml"
+  ],
+  "new_images": 8,
+  "page_count": 27,
+  "data_validation": "trips的时间窗、时间差、分类均值、样本量及目标函数与summary一致；各方案queues为8640行",
+  "limitations": [
+    "每方案1次种子1运行，无独立重复",
+    "优化与复跑未精确一致，原因待核验",
+    "候选原文件仍名为baseline，依metadata配时分类"
+  ],
+  "captions": [
+    "图11 立交与A、B、C路口组成的路网全景",
+    "图12 分层道路与地面交叉口的三维运行画面",
+    "表12 六次实际优化评价的参数与目标快照",
+    "图13 Optimization六次评价结果与最佳候选显示",
+    "表13 种子1下两方案的运行结果与相对变化",
+    "图14 两方案在4201 s的统计面板与TimeInSystem直方图",
+    "图15 完整旅程在系统时间的相对频率分布（R绘制）",
+    "图16 A、B、C各进口的时间平均队列与最大队列（R绘制）",
+    "图17 慢行已获放行样本的平均等待与样本量（R绘制）"
+  ]
+}

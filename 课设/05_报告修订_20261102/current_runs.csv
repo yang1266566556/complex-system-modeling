@@ -1,0 +1,3 @@
+scheme,seed,time_s,completed,sample_count,mean_s,source_N,source_S,source_E,source_bus,remaining,source
+30/20,1,2000,661,661,110.76,180,279,232,9,39,用户2026-11-02提供的30_20统计截图及运行条件确认
+5/90,1,2000,457,457,78.364,30,15,438,10,36,用户2026-11-02提供的5_90统计截图及运行条件确认

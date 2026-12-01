@@ -39,5 +39,8 @@ _report_render/
 # Homework QA / render cache (kept on disk, not versioned)
 .report2_qa/
 
+# Course design submission archive (kept on disk, not versioned)
+课设/刘阳2024901637.zip
+
 # Classroom demo PPT build cache
 小熊猫走网格课堂演示/.ppt_build/

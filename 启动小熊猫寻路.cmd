@@ -4,7 +4,7 @@ setlocal
 cd /d "%~dp0"
 
 if exist "D:\anaconda\python.exe" (
-    "D:\anaconda\python.exe" "%~dp0experiment_5_panda_gridworld.py" --gui-only
+    "D:\anaconda\python.exe" "%~dp0experiments\experiment_5_panda_gridworld.py" --gui-only
     goto :after
 )
 
@@ -17,7 +17,7 @@ pause
 exit /b 1
 
 :launch
-"%DEMO_PYTHON%" "%~dp0experiment_5_panda_gridworld.py" --gui-only
+"%DEMO_PYTHON%" "%~dp0experiments\experiment_5_panda_gridworld.py" --gui-only
 
 :after
 if errorlevel 1 (

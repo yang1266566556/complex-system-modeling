@@ -67,7 +67,7 @@ def main():
     parser.add_argument('--show', action='store_true', default=True, help='显示演化动画（默认开启）')
     parser.add_argument('--no-show', dest='show', action='store_false', help='仅保存结果，不弹窗')
     parser.add_argument('--interval', type=int, default=600, help='动画每帧间隔，毫秒')
-    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent / 'results' / '02_voting')
+    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent.parent / 'results' / '02_voting')
     args = parser.parse_args()
     if args.interval <= 0:
         parser.error('--interval 必须大于 0')

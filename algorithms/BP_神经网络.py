@@ -77,7 +77,7 @@ def main():
     import matplotlib
     parser = argparse.ArgumentParser(description='课件 BP 实验：2-6-1 网络，教学模拟数据，种子 42。')
     parser.add_argument('--no-show', action='store_true', help='仅保存结果，不弹窗')
-    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent.parent / 'results' / 'ppt_20261112' / 'BP')
+    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent.parent / 'results' / 'ppt_algorithms' / 'BP')
     args = parser.parse_args()
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt

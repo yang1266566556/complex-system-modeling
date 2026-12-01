@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = ROOT.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -67,7 +68,7 @@ def main() -> None:
     parser.add_argument("--random-episodes", type=int, default=200, help="练习三随机策略的回合数")
     parser.add_argument("--max-steps", type=int, default=100, help="随机/学习时每局步数预算，不是环境规则")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "results" / "05_panda_gridworld",
+                        default=PROJECT_ROOT / "results" / "05_panda_gridworld",
                         help="结果目录")
     parser.add_argument("--show", dest="show", action="store_true", default=True,
                         help="算完后打开可点击界面（默认打开）")
