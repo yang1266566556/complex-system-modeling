@@ -1,0 +1,16 @@
+{
+  "source": "D:\\yangz\\大三上\\虚实系统仿真与可视化\\T型交叉口交通仿真实验报告_刘阳_多种子修订.docx",
+  "backup": "D:\\yangz\\大三上\\虚实系统仿真与可视化\\第三层次修订资料_20261103\\修订前原稿.docx",
+  "changed_parts": [
+    "word/document.xml"
+  ],
+  "preserved_body_elements": 135,
+  "new_elements": 40,
+  "model_sha256": "a2fd5d528a8b9abac630395dfc82a9869c6b20dc68db8b59e7bdb02686d67b45",
+  "backup_sha256": "e3f95eda1fd3ccfa52519e145d400dd8c012fe6f544726f24c225bfd0e89322a",
+  "saved_to_original_path": true,
+  "final_sha256": "ad6cfcb260945d1a9afe1749629373618199299b283390eda1c85ba6fa7482ef",
+  "rendered_pages": 20,
+  "result_analysis": "待用户提供运行结果与截图",
+  "visual_qa": "已检查新增页面与公式，保留原页布局"
+}
