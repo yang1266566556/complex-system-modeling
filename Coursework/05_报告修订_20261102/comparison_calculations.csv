@@ -1,0 +1,5 @@
+"metric","baseline","candidate","difference","reduction_pct"
+"mean_time_s",110.76,78.364,-32.396,29.2488262910798
+"completed",661,457,-204,30.8623298033283
+"total_source_output",700,493,-207,29.5714285714286
+"remaining",39,36,-3,7.69230769230769
