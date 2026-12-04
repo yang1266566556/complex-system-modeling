@@ -7,3 +7,7 @@
 - **构建过程**：[建模与验证说明](development/build-and-verification.md)，另附[初始 Skill 变更记录](development/initial-skill-changelog.md)。
 
 使用 AnyLogic 8.9.9 PLE 打开模型，克隆或下载整个目录，不要单独移动 ALP。各工程的地图及图片、3D 资产用公开占位件，输入是演示用合成车流。公开版不含原报告、原始底图、真实实验输入或完整交付 ZIP，也不是部署配时建议。
+
+## 补充实验
+
+[交通仿真实验：T 型交叉口与高架多路口](development/traffic-lab/README.md)，含对应原生模型入口、建模脚本、匿名报告摘要和可复算结果。
