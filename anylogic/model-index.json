@@ -1,0 +1,50 @@
+[
+  {
+    "model": "t-road/T.alp",
+    "resources": 1,
+    "demonstration_only": true,
+    "synthetic_arrivals": false
+  },
+  {
+    "model": "xiaozhai-v9/xiaozhai_v9.alp",
+    "resources": 3,
+    "demonstration_only": true,
+    "synthetic_arrivals": false
+  },
+  {
+    "model": "xiaozhai-v10/xiaozhai_v10.alp",
+    "resources": 3,
+    "demonstration_only": true,
+    "synthetic_arrivals": false
+  },
+  {
+    "model": "xiaozhai-course/Xiaozhai_Course.alp",
+    "resources": 2,
+    "demonstration_only": true,
+    "synthetic_arrivals": true
+  },
+  {
+    "model": "xiaozhai-editable/Xiaozhai_Editable.alp",
+    "resources": 4,
+    "demonstration_only": true,
+    "synthetic_arrivals": true
+  },
+  {
+    "model": "shangyuan-155/Shangyuan_155_Public.alp",
+    "resources": 4,
+    "demonstration_only": true,
+    "synthetic_arrivals": true
+  },
+  {
+    "model": "shangyuan-155-redistributed/Shangyuan_155_Redistributed_Public.alp",
+    "resources": 3,
+    "demonstration_only": true,
+    "synthetic_arrivals": true
+  },
+  {
+    "model": "shangyuan-200/Shangyuan_200_Public.alp",
+    "resources": 3,
+    "demonstration_only": true,
+    "synthetic_arrivals": true
+  }
+]

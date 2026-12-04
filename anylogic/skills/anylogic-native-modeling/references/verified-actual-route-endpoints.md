@@ -1,0 +1,5 @@
+# Verified native route endpoint check
+
+Validated in Windows AnyLogic 8.9.9 PLE. A CarDispose count alone did not confirm turn correctness: a reference model completed every flow while purported right turns reached the opposite side. Use sparse independent pulses, confirm the actual entry arm and native stop-line color, join crossing and disposal by car ID, and classify the actual end position against known native road endpoints. Keep the first failing logs and the repeat with unchanged offered arrivals. This verifies an isolated route in the model, not field geometry or traffic capacity.
+
+For ground imagery, map marked controls to the original image before interpreting their pixel distances; a display screenshot may be resized, translated or cropped. Use separated nonparallel spans, preserve both factors and residuals, and do not equate a scale check with a stopline separation unless its endpoints establish that. Keep bridge and ground road topology separate. The geometry draft was opened and its native Road lane-count fields observed; no connected or traffic-valid model is implied.

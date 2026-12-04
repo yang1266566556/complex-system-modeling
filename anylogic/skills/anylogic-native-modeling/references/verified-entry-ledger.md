@@ -1,0 +1,24 @@
+# Verified lane-level request ledger and clearance run
+
+Native AnyLogic 8.9.9 PLE, straight approach roads and explicitly selected entry lanes. Assign one monotonically increasing ID per planned arrival. Maintain one FIFO per physical entry lane (not per intended turn), and at most one outstanding request per lane. Bind the request to the actual runtime vehicle only in CarSource.onExit. The native response was not always synchronous: actual admissions were observed over one minute after the attempted inject call in congested lanes. Do not assume that an outstanding request has been discarded or retry just because the callback has not fired. Keep it in the pending ledger and report its separate outstanding state.
+
+Validate actual insertion with a version-specific local road-space check, including native lane-change ambiguity; approximate longitudinal gap/projection and any added gap are scenario assumptions, not a substitute for native admission or a universal car-following rule. Require per-lane arrival order to match attempts and actual admission, uniqueness of IDs, route detector before disposal, and exact matching arrival inputs for comparative cases. A flush horizon with no new arrivals after the normal cutoff can prove that earlier pending requests are really served later; it does not guarantee full clearance by an arbitrary horizon. Keep unfinished requests in restricted-window waiting/total-time metrics and distinguish these from mean elapsed time for completed vehicles.
+
+## Verified gap and cycle sensitivity (AnyLogic 8.9.9 PLE)
+
+- For a cycle comparison with fixed yellow/transition durations, report green time per cycle and the fraction of time green separately. When consecutive stages share a movement, use the actual lane-level gate sequence; do not treat all transition time as lost for every lane.
+- Pair each tested cycle on an identical arrival-file hash, fixed engine seed, identical route/vehicle/boundary conditions, and a common reporting cutoff. Verify the cutoff marker and reconstruct counts at 3,600 s from raw IDs even when one source run extends beyond that time. Different arrival traces under the same engine seed do not establish robustness to the engine seed.
+- Isolate an extra admission-gap parameter without suppressing vehicle length or the native source insertion rule. In the validated project, removing an extra 7 m barely changed first-hour admission. This isolated test rejects that extra gap as a sufficient explanation, not native insertion or downstream capacity limits.
+- Compare actual sampled light changes and per-vehicle crossing callbacks separately. Red-state callbacks occurred for both the baseline and the alternative across paired traces. Keep the raw events; a zero in one run cannot certify the baseline, and callback-time red alone does not identify the leading edge's physical crossing time.
+
+Evidence: native P9 cutoff and six P10 runs reached their intended horizons; the paired input hashes, demand ledger, gates, and independent exit sensors were rechecked by verify_pilot.py. This is a synthetic traffic experiment, not field calibration or a portable model template.
+
+## Verified common-horizon clearance comparison
+
+For a clearance comparison, keep the generated request list and the last arrival unchanged; extend the native experiment end and any explicit model stop/checkpoint together. Do not change the CSV arrival cutoff. Use separate model directories and verify the original window's output against the earlier run before interpreting the extended window. For every pair, hash-check the arrival list, match the horizon, and report final completions, external plus in-network residuals, and all-request observed system time. The last observed exit is not a clearance time unless every request completed. This distinction was verified across three 155 s / 200 s paired arrival traces in AnyLogic 8.9.9 PLE; all six were right-censored at 12,600 s.
+
+## Verified complete clearance and terminal coordinate caveat
+
+- Confirm total clearance from the last terminal completion only after all offered request IDs map one-to-one to actual admissions, independent correct-arm detections, and terminal completions; never use the simulation stop timestamp.
+- For same-seed, same-input extended runs, compare prior-window admission, crossing, and independent exit rows. Terminal disposal callback positions may differ or contain infinities even when ID, movement, and timestamp are identical; use the independent pre-disposal detector as spatial evidence.
+- This procedure was checked on two 18,000 s native runs with the same 7,412 requests in 8.9.9 PLE. When changing the test copy's Java package, update all in-model references to that package, not only JavaPackageName. A unique file and Java package avoided reuse of a failed workspace build.

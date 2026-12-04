@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*************************************************
+	         AnyLogic Project File
+*************************************************
+-->
+<AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.9.202607020720" AlpVersion="8.9.9">
+<Model>
+	<Id>1791632702203</Id>
+	<Name><![CDATA[T]]></Name>
+	<EngineVersion>6</EngineVersion>
+	<JavaPackageName><![CDATA[t_demo]]></JavaPackageName>
+	<ModelTimeUnit><![CDATA[Second]]></ModelTimeUnit>
+	<Folders>
+	</Folders>
+	<ActiveObjectClasses>
+		<!--   =========   Active Object Class   ========  -->
+		<ActiveObjectClass>
+			<Id>1791632702207</Id>
+			<Name><![CDATA[Main]]></Name>
+			<AdditionalClassCode><![CDATA[TrafficCore demo;
+ShapeGroup world;
+java.util.Map<Integer,ShapeGroup> movingShapes=new java.util.HashMap<>();
+ShapeText summaryText,phaseText,detailText;
+ShapeOval[] lamps=new ShapeOval[3];
+java.awt.Color ink=new java.awt.Color(30,43,56);
+java.awt.Color color(int rgb){return new java.awt.Color(rgb);}
+ShapeRectangle box(ShapeGroup g,double x,double y,double z,double w,double h,double depth,int rgb,double angle){
+ ShapeRectangle s=new ShapeRectangle();s.setDrawMode(SHAPE_DRAW_2D3D);s.setPos(x,y,z);s.setSize(w,h);s.setZHeight(depth);s.setFillColor(color(rgb));s.setLineColor((java.awt.Color)null);s.setRotation(angle);g.add(s);return s;
+}
+ShapeOval disk(ShapeGroup g,double x,double y,double z,double radius,double depth,int rgb){
+ ShapeOval s=new ShapeOval();s.setDrawMode(SHAPE_DRAW_2D3D);s.setPos(x,y,z);s.setRadius(radius);s.setZHeight(depth);s.setFillColor(color(rgb));s.setLineColor((java.awt.Color)null);g.add(s);return s;
+}
+void stripe(ShapeGroup g,double x1,double y1,double x2,double y2,double width,double z,int rgb){
+ double a=Math.atan2(y2-y1,x2-x1);box(g,x1+Math.sin(a)*width/2,y1-Math.cos(a)*width/2,z,Math.hypot(x2-x1,y2-y1),width,.12,rgb,a);
+}
+ShapeText textAt(double x,double y,String value,int size,int rgb){
+ ShapeText t=new ShapeText(SHAPE_DRAW_2D,true,x,y,0,0,color(rgb),value,new java.awt.Font("Microsoft YaHei",java.awt.Font.PLAIN,size),TextAlignment.ALIGNMENT_LEFT);presentation.add(t);return t;
+}
+void buildDemo(){
+ demo=new TrafficCore((long)randomSeed,northRate,southRate,eastRate);
+ world=new ShapeGroup(this,SHAPE_DRAW_2D3D,true,30,140,0,0);presentation.add(world);
+ // Road reconstruction follows the reference image. Added lanes are a proposed teaching layout.
+ java.util.ArrayList<double[]> corners=new java.util.ArrayList<>();
+ for(int a=0;a<3;a++)for(int side:new int[]{-1,1})corners.add(demo.point(a,80,side*demo.halfWidth(a)));
+ corners.sort((p,q)->Double.compare(Math.atan2(p[1]-355,p[0]-510),Math.atan2(q[1]-355,q[0]-510)));
+ double[] xx=new double[6],yy=new double[6],zz=new double[6];for(int i=0;i<6;i++){xx[i]=corners.get(i)[0];yy[i]=corners.get(i)[1];}
+ world.add(new ShapePolyLine(SHAPE_DRAW_2D3D,true,0,0,.1,null,color(0x454e53),6,xx,yy,zz,true,0,.2,LineStyle.LINE_STYLE_SOLID));
+ for(int a=0;a<3;a++){
+  double h=demo.halfWidth(a),L=demo.length[a];
+  for(int side:new int[]{-1,1}){
+   double[] b=demo.point(a,82,side*(h+12)),e=demo.point(a,L,side*(h+12));
+   stripe(world,b[0],b[1],e[0],e[1],10,.3,0x4c9988);
+   b=demo.point(a,82,side*(h+24));e=demo.point(a,L,side*(h+24));stripe(world,b[0],b[1],e[0],e[1],12,.4,0xcac6b7);
+   b=demo.point(a,82,side*(h+4));e=demo.point(a,L,side*(h+4));stripe(world,b[0],b[1],e[0],e[1],4,.5,0xd6dbcf);
+  }
+  double[] b=demo.point(a,77,0),e=demo.point(a,L,0);stripe(world,b[0],b[1],e[0],e[1],2*h,.6,0x454e53);
+  if(a<2)for(int side:new int[]{-1,1}){b=demo.point(a,82,side*25);e=demo.point(a,L,side*25);stripe(world,b[0],b[1],e[0],e[1],9,.8,0x8b564b);}
+  for(double off:new double[]{-1,1}){b=demo.point(a,82,off);e=demo.point(a,L,off);stripe(world,b[0],b[1],e[0],e[1],.65,1.0,0xf1c553);}
+  for(int side:new int[]{-1,1})for(int lane=1;lane<(a==2?2:3);lane++)for(double s=90;s<L;s+=19){b=demo.point(a,s,side*lane*10);e=demo.point(a,Math.min(L,s+10),side*lane*10);stripe(world,b[0],b[1],e[0],e[1],.65,1.1,0xf7f6ed);}
+  b=demo.point(a,130,1);e=demo.point(a,130,h);stripe(world,b[0],b[1],e[0],e[1],2,1.2,0xffffff);
+  for(double lateral=-h-5;lateral<h+5;lateral+=5){b=demo.point(a,109,lateral);e=demo.point(a,120,lateral);stripe(world,b[0],b[1],e[0],e[1],2.8,1.2,0xf3efe0);}
+  b=demo.point(a,138,h+7);box(world,b[0],b[1],0,2,2,24,0x323a3c,0);lamps[a]=disk(world,b[0],b[1],25,3.2,1,0xd84945);
+  if(a<2){b=demo.point(a,230,h+24);box(world,b[0]-12,b[1]-5,1,28,9,1,0xb1bfc0,Math.atan2(demo.u[a][1],demo.u[a][0]));box(world,b[0]-12,b[1]-5,18,28,9,2,0x377b89,Math.atan2(demo.u[a][1],demo.u[a][0]));}
+ }
+ // Buildings: footprint and relative height approximations, not survey data.
+ building(790,85,155,53,34,-.35,0xc4d0d2);building(863,49,120,40,28,-.35,0xd4d9d3);
+ building(350,505,51,65,31,-.38,0xb1aa97);building(405,547,40,47,23,-.38,0xb1aa97);
+ building(530,553,67,54,25,-.49,0xbcc1b5);building(132,260,55,47,18,.2,0xc9bdac);
+ java.util.Random scenery=new java.util.Random(42);
+ for(int i=0;i<150;i++){double x=40+scenery.nextDouble()*920,y=20+scenery.nextDouble()*580;
+  boolean free=true;for(int a=0;a<3;a++){double dx=x-510,dy=y-355,s=dx*demo.u[a][0]+dy*demo.u[a][1],l=dx*demo.right[a][0]+dy*demo.right[a][1];if(s>-30&&s<demo.length[a]+20&&Math.abs(l)<demo.halfWidth(a)+48)free=false;}
+  if(Math.hypot(x-510,y-355)<110||(x>740&&y<180)||(x>310&&x<640&&y>480))free=false;
+  if(free){disk(world,x,y,1,1.4,13,0x7c6548);disk(world,x,y,12,5+scenery.nextDouble()*5,12+scenery.nextDouble()*8,scenery.nextBoolean()?0x557c42:0x365f3d);}
+ }
+ textAt(32,30,"T  /  多模式交通教学实验",28,0x183444);
+ textAt(34,70,"双向多车道 · 公交专用道 · 分方向信号 · 行人 / 骑行保护过街",15,0x536a75);
+ textAt(34,100,"底图扩建假设方案｜棕色：公交专用道   绿色：骑行道   浅灰：人行道",13,0x536a75);
+ boxUI(1060,140,375,620,0xf0f3f4);
+ phaseText=textAt(1080,175,"",21,0x276776);
+ summaryText=textAt(1080,225,"",17,0x23394b);
+ detailText=textAt(1080,505,"",14,0x536a75);
+ textAt(32,805,"使用顶部按钮切换二维 / 三维。三维窗口内拖动和滚轮浏览；建筑、流量与车道均为教学假设。",14,0x536a75);
+ window3d.setVisible(false);
+ renderDemo();
+}
+void boxUI(double x,double y,double w,double h,int c){ShapeRectangle s=new ShapeRectangle();s.setDrawMode(SHAPE_DRAW_2D);s.setPos(x,y);s.setSize(w,h);s.setFillColor(color(c));s.setLineColor((java.awt.Color)null);presentation.add(s);}
+void building(double x,double y,double w,double h,double z,double rot,int rgb){
+ box(world,x,y,1,w,h,z,rgb,rot);box(world,x-2,y-2,z+1,w+4,h+4,2,0x788788,rot);
+ for(int i=0;i<(int)(w/15);i++)box(world,x+i*15+3,y+3,z+3,9,10,.6,0xa9c5ce,rot);
+}
+ShapeGroup vehicleShape(TrafficCore.Vehicle v){
+ ShapeGroup g=new ShapeGroup(this,SHAPE_DRAW_2D3D,true,0,0,2,0);world.add(g);
+ int[] paints={0x587c9b,0xf1bd45,0xaab3b7,0x32a39b};int col=v.kind==0?new int[]{0x587c9b,0xf4f0df,0xb45750,0x697668}[v.id%4]:paints[v.kind];
+ double w=v.kind==3?7:6;
+ box(g,-v.size/2,-w/2,0,v.size,w,v.kind==3?8:4,col,0);
+ box(g,v.size*.15,-w/2+.5,v.kind==3?8:4,v.size*.2,w-1,.5,0x283f4b,0);
+ if(v.kind==2)box(g,-v.size/2+1,-w/2+.3,4,v.size*.65,w-.6,4,0xd4d4c7,0);
+ if(v.kind==1)box(g,-1,-1,5,3,2,1,0xffffdb,0);
+ for(int sign:new int[]{-1,1})for(double ax:new double[]{-v.size*.3,v.size*.3})box(g,ax-1,sign*w/2,0,3,1.5,2,0x25282b,0);
+ return g;
+}
+ShapeGroup travellerShape(TrafficCore.Traveller p){
+ ShapeGroup g=new ShapeGroup(this,SHAPE_DRAW_2D3D,true,0,0,2,0);world.add(g);
+ int shirt=new int[]{0xd96b4e,0x447d9c,0xc8a740,0x716e9c}[p.id%4];
+ if(p.bike){box(g,-3,-1,1,6,2,1,0x2c4244,0);disk(g,-2.5,0,0,1.2,1,0x25292b);disk(g,2.5,0,0,1.2,1,0x25292b);}
+ box(g,-1,-1.2,1,2,2.4,3,shirt,0);disk(g,0,0,4,1.1,1.1,0xdeb48a);return g;
+}
+void tickDemo(){if(demo==null)return;demo.demandFactor=demandFactor;demo.step();if(((int)Math.round(demo.time*10))%2==0)renderDemo();}
+void renderDemo(){
+ java.util.HashSet<Integer> present=new java.util.HashSet<>();
+ for(TrafficCore.Vehicle v:demo.vehicles){present.add(v.id);ShapeGroup g=movingShapes.get(v.id);if(g==null){g=vehicleShape(v);movingShapes.put(v.id,g);}g.setPos(v.x,v.y);g.setRotation(v.heading);}
+ for(TrafficCore.Traveller p:demo.travellers){present.add(p.id);ShapeGroup g=movingShapes.get(p.id);if(g==null){g=travellerShape(p);movingShapes.put(p.id,g);}g.setPos(p.x,p.y);g.setRotation(p.heading);}
+ java.util.Iterator<java.util.Map.Entry<Integer,ShapeGroup>> it=movingShapes.entrySet().iterator();while(it.hasNext()){java.util.Map.Entry<Integer,ShapeGroup> e=it.next();if(!present.contains(e.getKey())){world.remove(e.getValue());it.remove();}}
+ for(int a=0;a<3;a++)lamps[a].setFillColor(color(demo.phase==a&&demo.stage==0?0x39ba65:demo.phase==a&&demo.stage==1?0xf3bf36:0xe44d4b));
+ phaseText.setText(demo.phaseName()+String.format("  %.0fs",demo.phaseTime));
+ summaryText.setText(String.format("仿真时间       %.0f 秒\n累计需求       %d 辆\n进入路网       %d 辆\n完成通行       %d 辆\n路内车辆       %d 辆\n入口等待       %d 辆\n低速 / 停车    %d 辆\n完成公交       %d 辆\n完成行人 / 骑行  %d / %d",demo.time,demo.count(demo.demanded),demo.count(demo.entered),demo.count(demo.completed),demo.vehicles.size(),demo.arrivals.size(),demo.stopped(),demo.busCompleted,demo.walkCompleted,demo.bikeCompleted));
+ detailText.setText(String.format("已完成车辆：需求至离开均值 %.1f 秒\n未完成车辆累计等待年龄 %.0f 车·秒\n\n分进口完成数（北 / 南 / 东）\n%d / %d / %d\n\n信号：分进口保护放行 + 黄灯\n机动车清空后才允许过街\n过街清空后才恢复机动车绿灯\n\n普通车不进入公交专用道\n公交固定南北线路，停站 18 秒\n骑行道与人行道独立\n\n简化：固定车道，无超车换道\n行人/骑行采用路径跟随，非社会力模型",demo.mean(),demo.pendingAge(),demo.completed[0],demo.completed[1],demo.completed[2]));
+}
+
+
+
+/** Deterministic teaching microsimulation. Coordinates: pixels, 2.8 px/metre. */
+public static class TrafficCore {
+  public static final double SCALE=2.8, DT=0.1, CX=510, CY=355, WIDTH=10;
+  public final double[][] ends={{25,55},{745,615},{985,185}}; // north, south, east
+  public final double[][] u=new double[3][2], right=new double[3][2];
+  public final double[] length=new double[3], rates;
+  public final double[] green={32,32,25};
+  public final Random rng;
+  public final ArrayList<Vehicle> vehicles=new ArrayList<>();
+  public final ArrayList<Traveller> travellers=new ArrayList<>();
+  public final ArrayList<Vehicle> arrivals=new ArrayList<>();
+  public final int[] demanded=new int[3],entered=new int[3],completed=new int[3];
+  public double time=0,phaseTime=0,totalSystem=0,totalRoad=0,totalWait=0;
+  public int phase=0,stage=0,nextId=0,busCompleted=0,walkCompleted=0,bikeCompleted=0;
+  public int maxQueue=0; public double demandFactor=1;
+  // stage: 0 green; 1 amber; 2 clearance; 3 pedestrian admission; 4 pedestrian clearance
+  public TrafficCore(long seed,double north,double south,double east){
+    rng=new Random(seed);rates=new double[]{north,south,east};
+    for(int a=0;a<3;a++){double dx=ends[a][0]-CX,dy=ends[a][1]-CY;length[a]=Math.hypot(dx,dy);
+      u[a][0]=dx/length[a];u[a][1]=dy/length[a];right[a][0]=u[a][1];right[a][1]=-u[a][0];}
+  }
+  public static class Vehicle {
+    public int id,from,to,lane,kind,state=0; // kind: car,taxi,truck,bus; state: approach,turn,exit
+    public double born,entered,s,turnProgress=0,v=0,size,maxSpeed,x,y,heading,wait=0,dwell=0;
+    public boolean served=false; public double[][] path; public double pathLength;
+  }
+  public static class Traveller {
+    public int id,arm;public boolean bike,reverse;public int state=0;
+    public double born,p=0,x,y,heading,speed,side;
+  }
+  public double[] point(int arm,double distance,double lateral){return new double[]{CX+u[arm][0]*distance+right[arm][0]*lateral,CY+u[arm][1]*distance+right[arm][1]*lateral};}
+  public double halfWidth(int arm){return arm==2?20:30;}
+  public Vehicle makeVehicle(int a,int kind){
+    Vehicle v=new Vehicle();v.id=nextId++;v.from=a;v.kind=kind;v.born=time;
+    v.to=kind==3?1-a:(a==2?(rng.nextBoolean()?0:1):(rng.nextDouble()<0.7?1-a:2));
+    v.lane=kind==3?2:rng.nextInt(2);v.size=(kind==3?11:kind==2?8:4.6)*SCALE;
+    v.maxSpeed=(kind==3?10:kind==2?9:11.1)*SCALE;v.s=length[a]-v.size/2-3;
+    v.path=new double[41][2];double[] p0=point(a,80,(v.lane+.5)*WIDTH),p3=point(v.to,80,-(v.lane+.5)*WIDTH);
+    double[] p1={p0[0]-u[a][0]*65,p0[1]-u[a][1]*65},p2={p3[0]-u[v.to][0]*65,p3[1]-u[v.to][1]*65};
+    for(int i=0;i<=40;i++){double t=i/40.0,b=1-t;v.path[i]=new double[]{b*b*b*p0[0]+3*b*b*t*p1[0]+3*b*t*t*p2[0]+t*t*t*p3[0],b*b*b*p0[1]+3*b*b*t*p1[1]+3*b*t*t*p2[1]+t*t*t*p3[1]};if(i>0)v.pathLength+=Math.hypot(v.path[i][0]-v.path[i-1][0],v.path[i][1]-v.path[i-1][1]);}
+    locate(v);return v;
+  }
+  public void step(){
+    time+=DT;phaseTime+=DT;
+    for(int a=0;a<3;a++){
+      if(rng.nextDouble()<rates[a]*demandFactor/3600*DT){double k=rng.nextDouble();arrivals.add(makeVehicle(a,k<.1?2:k<.23?1:0));demanded[a]++;}
+      if(a<2&&rng.nextDouble()<18.0/3600*DT){arrivals.add(makeVehicle(a,3));demanded[a]++;}
+      if(rng.nextDouble()<100.0*demandFactor/3600*DT)spawnTraveller(a,false);
+      if(rng.nextDouble()<55.0*demandFactor/3600*DT)spawnTraveller(a,true);
+    }
+    HashSet<String> blocked=new HashSet<>();
+    for(Iterator<Vehicle> it=arrivals.iterator();it.hasNext();){Vehicle v=it.next();String key=v.from+":"+v.lane;
+      if(blocked.contains(key))continue;
+      boolean free=true;for(Vehicle w:vehicles)if(w.state==0&&w.from==v.from&&w.lane==v.lane&&v.s-w.s<(v.size+w.size)/2+4*SCALE){free=false;break;}
+      if(free){v.entered=time;entered[v.from]++;vehicles.add(v);it.remove();}else blocked.add(key);
+    }
+    // Update front vehicles first on each approach, preventing overlap after a leader brakes.
+    vehicles.sort(Comparator.comparingDouble(v->v.state==0?v.s:-v.s));
+    ArrayList<Vehicle> finished=new ArrayList<>();
+    for(Vehicle v:vehicles){
+      double permitted=v.maxSpeed,moveCap=Double.POSITIVE_INFINITY;
+      if(v.state==0){
+        double gap=Double.POSITIVE_INFINITY;
+        for(Vehicle w:vehicles)if(w!=v&&w.state==0&&w.from==v.from&&w.lane==v.lane&&w.s<v.s)gap=Math.min(gap,v.s-w.s-(v.size+w.size)/2);
+        if(!(stage==0&&phase==v.from)&&v.s>=130+v.size/2-0.01)gap=Math.min(gap,v.s-130-v.size/2+2*SCALE);
+        if(v.kind==3&&!v.served){double stop=230;
+          if(v.s<=stop+.5){v.dwell+=DT;permitted=0;if(v.dwell>=18){v.served=true;}}
+          else gap=Math.min(gap,v.s-stop+2*SCALE);
+        }
+        if(v.s<145&&!canEnter(v))gap=Math.min(gap,v.s-82+2*SCALE);
+        moveCap=Math.max(0,gap-2*SCALE);permitted=Math.min(permitted,Math.sqrt(2*3*SCALE*moveCap));
+        v.v=Math.min(permitted,v.v+1.7*SCALE*DT);double d=Math.min(v.v*DT,moveCap);v.s-=d;
+        if(v.s<=80){v.state=1;v.turnProgress=0;v.s=80;}
+      }else if(v.state==1){
+        v.v=Math.min(v.maxSpeed,7*SCALE);v.turnProgress+=v.v*DT/v.pathLength;
+        if(v.turnProgress>=1){v.state=2;v.s=80;}
+      }else{
+        double gap=Double.POSITIVE_INFINITY;for(Vehicle w:vehicles)if(w!=v&&w.state==2&&w.to==v.to&&w.lane==v.lane&&w.s>v.s)gap=Math.min(gap,w.s-v.s-(v.size+w.size)/2);
+        moveCap=Math.max(0,gap-2*SCALE);v.v=Math.min(v.maxSpeed,Math.min(v.v+1.7*SCALE*DT,Math.sqrt(2*3*SCALE*moveCap)));v.s+=Math.min(v.v*DT,moveCap);
+        if(v.s>length[v.to]+v.size){completed[v.from]++;totalSystem+=time-v.born;totalRoad+=time-v.entered;totalWait+=v.wait;if(v.kind==3)busCompleted++;finished.add(v);}
+      }
+      if(v.v<.5*SCALE)v.wait+=DT;locate(v);
+    }
+    vehicles.removeAll(finished);stepTravellers();updateSignals();maxQueue=Math.max(maxQueue,arrivals.size()+stopped());
+  }
+  public boolean canEnter(Vehicle v){
+    // Reserve intersecting connector paths; parallel non-conflicting lanes can run together.
+    for(Vehicle w:vehicles){
+      if(w==v)continue;
+      if(w.state==0&&w.from==v.from&&w.lane==v.lane&&w.s<v.s&&w.s<100)return false;
+      if(w.state==2&&w.to==v.to&&w.lane==v.lane&&w.s<80+(v.size+w.size)/2+8*SCALE)return false;
+      if(w.state==1){if(w.from==v.from&&w.lane==v.lane)return false;
+        for(int i=0;i<41;i+=2)for(int j=0;j<41;j+=2)if(Math.hypot(v.path[i][0]-w.path[j][0],v.path[i][1]-w.path[j][1])<3*SCALE)return false;}
+    }return true;
+  }
+  public void locate(Vehicle v){
+    if(v.state!=1){double[] p=point(v.state==0?v.from:v.to,v.s,(v.state==0?1:-1)*(v.lane+.5)*WIDTH);v.x=p[0];v.y=p[1];int a=v.state==0?v.from:v.to;v.heading=Math.atan2(u[a][1],u[a][0])+(v.state==0?Math.PI:0);}
+    else{double t=Math.max(0,Math.min(39.999,v.turnProgress*40));int i=(int)t;double f=t-i;v.x=v.path[i][0]*(1-f)+v.path[i+1][0]*f;v.y=v.path[i][1]*(1-f)+v.path[i+1][1]*f;v.heading=Math.atan2(v.path[i+1][1]-v.path[i][1],v.path[i+1][0]-v.path[i][0]);}
+  }
+  public void spawnTraveller(int a,boolean bike){Traveller p=new Traveller();p.id=nextId++;p.arm=a;p.bike=bike;p.born=time;p.reverse=rng.nextBoolean();p.speed=(bike?3.5:1.2)*SCALE;p.side=(p.reverse?-1:1)*(halfWidth(a)+(bike?12:23));travellers.add(p);locateTraveller(p);}
+  public void stepTravellers(){
+    for(Iterator<Traveller> it=travellers.iterator();it.hasNext();){Traveller p=it.next();double approach=length[p.arm]-110;
+      if(p.state==0){p.p+=p.speed*DT;if(p.p>=approach){p.p=0;p.state=1;}}
+      else if(p.state==1){if(stage==3&&phaseTime<8){p.state=2;p.p=0;}}
+      else if(p.state==2){p.p+=p.speed*DT;if(p.p>=2*Math.abs(p.side)){p.state=3;p.p=0;}}
+      else {p.p+=p.speed*DT;if(p.p>=approach){if(p.bike)bikeCompleted++;else walkCompleted++;it.remove();continue;}}
+      locateTraveller(p);
+    }
+  }
+  public void locateTraveller(Traveller p){double s,l;if(p.state==0){s=length[p.arm]-p.p;l=p.side;}else if(p.state==1){s=110+(p.id%7)*2.4;l=p.side;}else if(p.state==2){s=p.bike?102:114;l=p.side-Math.signum(p.side)*p.p;}else{s=110+p.p;l=-p.side;}
+    double[] q=point(p.arm,s,l);p.x=q[0];p.y=q[1];p.heading=p.state==2?Math.atan2(-Math.signum(p.side)*right[p.arm][1],-Math.signum(p.side)*right[p.arm][0]):Math.atan2(u[p.arm][1],u[p.arm][0])+(p.state==0?Math.PI:0);}
+  public boolean crossingClear(){for(Vehicle v:vehicles)if(v.state==1||(v.state==0&&v.s<130)||(v.state==2&&v.s<140+v.size/2))return false;return true;}
+  public void updateSignals(){
+    if(stage==0&&phaseTime>=green[phase]){stage=1;phaseTime=0;}
+    else if(stage==1&&phaseTime>=3){stage=2;phaseTime=0;}
+    else if(stage==2&&phaseTime>=4&&crossingClear()){if(phase==2)stage=3;else{phase++;stage=0;}phaseTime=0;}
+    else if(stage==3&&phaseTime>=18){stage=4;phaseTime=0;}
+    else if(stage==4&&phaseTime>=4){boolean clear=true;for(Traveller p:travellers)if(p.state==2)clear=false;if(clear){stage=0;phase=0;phaseTime=0;}}
+  }
+  public int count(int[] a){return a[0]+a[1]+a[2];}
+  public int stopped(){int n=0;for(Vehicle v:vehicles)if(v.v<.5*SCALE)n++;return n;}
+  public double mean(){return count(completed)==0?0:totalSystem/count(completed);}
+  public double pendingAge(){double a=0;for(Vehicle v:vehicles)a+=time-v.born;for(Vehicle v:arrivals)a+=time-v.born;return a;}
+  public String phaseName(){return stage==3?"行人 / 骑行过街":stage==4?"过街清空":stage==1?"黄灯结束放行":stage==2?"全红清空":new String[]{"北进口放行","南进口放行","东进口放行"}[phase];}
+}
+]]></AdditionalClassCode>
+			<StartupCode><![CDATA[buildDemo();]]></StartupCode>
+			<Generic>false</Generic>
+			<GenericParameter>
+				<Id>1791632702212</Id>
+				<Name><![CDATA[1791632702212]]></Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code><![CDATA[T extends Agent]]></Code>
+				</GenericParameterValue>
+				<GenericParameterLabel><![CDATA[泛型参数：]]></GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>ENTITY</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor>-4144960</SceneBackgroundColor>
+            <EnvironmentResourceRef></EnvironmentResourceRef>
+            <EnvironmentType>NONE</EnvironmentType>
+            <EnvironmentRotationX>0</EnvironmentRotationX>
+            <EnvironmentRotationY>0</EnvironmentRotationY>
+            <EnvironmentRotationZ>0</EnvironmentRotationZ>
+            <EnvironmentIntensity>1</EnvironmentIntensity>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>false</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code><![CDATA[10]]></Code>
+					<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
+				</VelocityCode>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+					<EnableSteps>false</EnableSteps>
+					<StepDurationCode Class="CodeUnitValue">
+						<Code><![CDATA[1.0]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+					</StepDurationCode>
+					<SpaceType>CONTINUOUS</SpaceType>
+					<WidthCode><![CDATA[500]]></WidthCode>
+					<HeightCode><![CDATA[500]]></HeightCode>
+					<ZHeightCode><![CDATA[0]]></ZHeightCode>
+					<ColumnsCountCode><![CDATA[100]]></ColumnsCountCode>
+					<RowsCountCode><![CDATA[100]]></RowsCountCode>
+					<NeigborhoodType>MOORE</NeigborhoodType>
+					<LayoutType>USER_DEF</LayoutType>
+					<NetworkType>USER_DEF</NetworkType>
+					<ConnectionsPerAgentCode><![CDATA[2]]></ConnectionsPerAgentCode>
+					<ConnectionsRangeCode><![CDATA[50]]></ConnectionsRangeCode>
+					<NeighborLinkFractionCode><![CDATA[0.95]]></NeighborLinkFractionCode>
+					<MCode><![CDATA[10]]></MCode>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+					<Id>1791632702206</Id>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1791705600000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code><![CDATA[0]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code><![CDATA[1]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+				<Id>1791632702210</Id>
+				<Name><![CDATA[scale]]></Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>35</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>10</Scale>
+				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1791632702213</CurrentLevel>
+			<Variables>
+				<Variable Class="Parameter">
+					<Id>1800000000001</Id>
+					<Name><![CDATA[randomSeed]]></Name>
+					<X>110</X><Y>-70</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[1]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1800000000002</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1800000000003</Id>
+					<Name><![CDATA[northRate]]></Name>
+					<X>290</X><Y>-70</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[150]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1800000000004</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1800000000005</Id>
+					<Name><![CDATA[southRate]]></Name>
+					<X>470</X><Y>-70</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[140]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1800000000006</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1800000000007</Id>
+					<Name><![CDATA[eastRate]]></Name>
+					<X>650</X><Y>-70</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[120]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1800000000008</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1800000000009</Id>
+					<Name><![CDATA[demandFactor]]></Name>
+					<X>830</X><Y>-70</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[1]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1800000000010</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+			</Variables>
+			<Events>
+				<Event>
+					<Id>1800000000011</Id>
+					<Name><![CDATA[simulationTick]]></Name>
+					<X>50</X><Y>-120</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties TriggerType="timeout" Mode="cyclic">
+						<Timeout Class="CodeUnitValue">
+							<Code><![CDATA[.1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+						</Timeout>
+						<Rate Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="RateUnits"><![CDATA[PER_SECOND]]></Unit>
+						</Rate>
+						<Id>1800000000012</Id>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1791705600000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code><![CDATA[0]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code><![CDATA[.1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+						</RecurrenceCode>
+						<Condition><![CDATA[false]]></Condition>
+					</Properties>
+					<Action><![CDATA[tickDemo();]]></Action>
+				</Event>
+			</Events>
+
+
+			<Presentation>
+				<Level>
+					<Id>1791632702213</Id>
+					<Name><![CDATA[level]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+
+			<Presentation>
+				<Image>
+					<Id>1791632724390</Id>
+					<Name><![CDATA[image]]></Name>
+					<X>30</X><Y>140</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>-2</Z>
+					<Width>1000</Width>
+					<Height>623</Height>
+					<Rotation>0.0</Rotation>
+					<ImageFiles>
+						<ImageResourceReference>
+							<PackageName><![CDATA[t_demo]]></PackageName>
+							<ClassName><![CDATA[background_placeholder.png]]></ClassName>
+						</ImageResourceReference>
+					</ImageFiles>
+					<OriginalSize>false</OriginalSize>
+				</Image>
+				<Control Type="Window3D">
+					<Id>1791633212883</Id>
+					<Name><![CDATA[window3d]]></Name>
+					<X>30</X><Y>140</Y>
+					<Width>1000</Width>
+					<Height>623</Height>
+					<MakeDefaultViewArea>false</MakeDefaultViewArea>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<ShowLabel>false</ShowLabel>
+					<FollowCamera>true</FollowCamera>
+					<NavigationType>full</NavigationType>
+					<FarClippingDistance>8000</FarClippingDistance>
+					<Camera>overviewCamera</Camera>
+				</Control>
+				<Camera3D>
+					<Id>1800000000013</Id>
+					<Name><![CDATA[overviewCamera]]></Name>
+					<X>530</X><Y>1000</Y><Z>700</Z>
+					<ShowLabel>false</ShowLabel>
+					<RotationX>48.0</RotationX>
+					<RotationZ>0.0</RotationZ>
+				</Camera3D>
+				<Control Type="Button">
+				 	<EmbeddedIcon>false</EmbeddedIcon>				
+					<Id>1800000000014</Id>
+					<Name><![CDATA[show2D]]></Name>
+					<X>1080</X><Y>80</Y>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<BasicProperties Width="145" Height="34">
+                        <EmbeddedIcon>false</EmbeddedIcon>	
+						<TextColor>-16777216</TextColor>
+						<Enabled>true</Enabled>
+						<ActionCode><![CDATA[world.setDrawMode(SHAPE_DRAW_2D3D); window3d.setVisible(false);]]></ActionCode>
+					</BasicProperties>
+					<ExtendedProperties>
+						<Font Name="Microsoft YaHei" Size="14" Style="0"/>
+						<LabelText><![CDATA[二维总览]]></LabelText>
+					</ExtendedProperties>
+				</Control>
+				<Control Type="Button">
+				 	<EmbeddedIcon>false</EmbeddedIcon>				
+					<Id>1800000000015</Id>
+					<Name><![CDATA[show3D]]></Name>
+					<X>1250</X><Y>80</Y>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<BasicProperties Width="145" Height="34">
+                        <EmbeddedIcon>false</EmbeddedIcon>	
+						<TextColor>-16777216</TextColor>
+						<Enabled>true</Enabled>
+						<ActionCode><![CDATA[world.setDrawMode(SHAPE_DRAW_3D); window3d.setVisible(true);]]></ActionCode>
+					</BasicProperties>
+					<ExtendedProperties>
+						<Font Name="Microsoft YaHei" Size="14" Style="0"/>
+						<LabelText><![CDATA[三维场景]]></LabelText>
+					</ExtendedProperties>
+				</Control>
+			</Presentation>
+
+				</Level>
+			</Presentation>
+
+		</ActiveObjectClass>
+	</ActiveObjectClasses>
+	<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
+	<MixedEquationsMethod>RK45_NEWTON</MixedEquationsMethod>
+	<AlgebraicEquationsMethod>MODIFIED_NEWTON</AlgebraicEquationsMethod>
+	<AbsoluteAccuracy>1.0E-5</AbsoluteAccuracy>
+	<FixedTimeStep>0.001</FixedTimeStep>
+	<RelativeAccuracy>1.0E-5</RelativeAccuracy>
+	<TimeAccuracy>1.0E-5</TimeAccuracy>
+	<Frame>
+		<Id>1791632702205</Id>
+		<Width>1460</Width>
+		<Height>900</Height>
+	</Frame>
+	<Database>
+		<Id>1791632702204</Id>
+		<Logging>true</Logging>
+		<AutoExport>false</AutoExport>
+		<ShutdownCompact>true</ShutdownCompact>
+		<ImportSettings>
+		</ImportSettings>
+		<ExportSettings>
+		</ExportSettings>
+	</Database>
+
+	<RunConfiguration ActiveObjectClassId="1791632702207">
+		<Id>1791632702218</Id>
+		<Name><![CDATA[RunConfiguration]]></Name>
+		<MaximumMemory>512</MaximumMemory>
+		<ModelTimeProperties>
+			<StopOption><![CDATA[Stop at specified time]]></StopOption>
+			<InitialDate><![CDATA[1791590400000]]></InitialDate>	
+			<InitialTime><![CDATA[0.0]]></InitialTime>	
+			<FinalDate><![CDATA[1794268800000]]></FinalDate>	
+			<FinalTime><![CDATA[100.0]]></FinalTime>	
+		</ModelTimeProperties>
+		<AnimationProperties>
+			<StopNever>true</StopNever>
+			<ExecutionMode>realTimeScaled</ExecutionMode>
+			<RealTimeScale>1.0</RealTimeScale>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<EnableDeveloperPanel>false</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</AnimationProperties>
+		<Inputs>		
+		</Inputs>
+		<Outputs>
+		</Outputs>
+	</RunConfiguration>
+	<Experiments>
+		<!--   =========   Simulation Experiment   ========  -->
+		<SimulationExperiment ActiveObjectClassId="1791632702207">
+			<Id>1791632702215</Id>
+			<Name><![CDATA[Simulation]]></Name>
+			<CommandLineArguments><![CDATA[]]></CommandLineArguments>
+			<MaximumMemory>1024</MaximumMemory>
+			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+			<SeedValue>1</SeedValue>
+			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+			<VmArgs><![CDATA[]]></VmArgs>
+			<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+
+			<Presentation>
+				<Text>
+					<Id>1791632702217</Id>
+					<Name><![CDATA[text]]></Name>
+					<X>50</X><Y>30</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-12490271</Color>
+					<Text><![CDATA[T-junction]]></Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>24</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+			</Presentation>
+
+			<Parameters>
+				<Parameter>
+					<ParameterName><![CDATA[randomSeed]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[northRate]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[southRate]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[eastRate]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[demandFactor]]></ParameterName>
+				</Parameter>
+			</Parameters>
+			<PresentationProperties>
+				<EnableZoomAndPanning>true</EnableZoomAndPanning>
+				<ExecutionMode><![CDATA[realTimeScaled]]></ExecutionMode>
+				<Title><![CDATA[T | 多模式交通教学演示]]></Title>
+				<EnableDeveloperPanel>true</EnableDeveloperPanel>
+				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+				<RealTimeScale>5.0</RealTimeScale>
+			</PresentationProperties>
+			<ModelTimeProperties>
+				<StopOption><![CDATA[Stop at specified time]]></StopOption>
+				<InitialDate><![CDATA[1791590400000]]></InitialDate>
+				<InitialTime><![CDATA[0.0]]></InitialTime>
+				<FinalDate><![CDATA[1794268800000]]></FinalDate>
+				<FinalTime><![CDATA[3600.0]]></FinalTime>
+			</ModelTimeProperties>
+			<BypassInitialScreen>true</BypassInitialScreen>
+		</SimulationExperiment>	
+	</Experiments>
+	<ModelResources>
+		<Resource>
+			<Id>1800000000016</Id>
+			<Path><![CDATA[background_placeholder.png]]></Path>
+			<ReferencedFromUserCode>false</ReferencedFromUserCode>
+			<Location>FILE_SYSTEM</Location>
+		</Resource>
+	</ModelResources>
+</Model>
+<ConvertersApplied>
+	<Uuid>9f7858c9-b2c8-4ead-9244-fd08833f642b</Uuid>
+	<Uuid>404652e6-561a-404c-aab2-ab7415f40ef5</Uuid>
+	<Uuid>6fd6cd57-6dfe-4fc6-be0b-c74065351957</Uuid>
+	<Uuid>3325dc48-3ad4-41e3-836f-dfd0e98fe1ed</Uuid>
+	<Uuid>bb27038a-0f3a-48bb-b235-4a44066a14aa</Uuid>
+	<Uuid>3f69ef3d-706e-41a6-8af0-11658c5eef68</Uuid>
+	<Uuid>3f6fe405-e047-4304-91d6-6eee206d1106</Uuid>
+	<Uuid>820d2b51-5b4a-48e7-b0b6-e46418e3c0f2</Uuid>
+	<Uuid>630818fa-8975-4b70-976f-03180dce01db</Uuid>
+	<Uuid>7c7e471c-004e-495e-a4ad-d840620ab38e</Uuid>
+	<Uuid>3e38ff63-1f70-4ec0-b42c-e879b146785d</Uuid>
+	<Uuid>b1eb86e4-14b3-405c-8257-56b80f1b485d</Uuid>
+	<Uuid>d55f9fb6-86bb-45ea-9db1-79cecfa0ce91</Uuid>
+	<Uuid>ab77aafd-8f02-4354-b789-928d45b1f73c</Uuid>
+	<Uuid>e4f14fd7-1c4a-42e9-b91d-db2415f475db</Uuid>
+	<Uuid>6d208120-6c7a-45a6-b411-402f18890d9b</Uuid>
+	<Uuid>1816cdd0-177c-4973-9e88-dd8b95318556</Uuid>
+	<Uuid>5c23f62f-06dc-46ad-8ead-688ec434e3e5</Uuid>
+	<Uuid>5c7d7990-3f35-41eb-ae16-d0c16098acc6</Uuid>
+	<Uuid>02a16c52-a834-4f30-b6af-a6aee51a294e</Uuid>
+	<Uuid>f0988929-2718-4984-a1b6-c1f2ce152f1f</Uuid>
+	<Uuid>1c9d9cfe-ea2b-43f9-8f62-dc31d8ed3ae1</Uuid>
+	<Uuid>34cb742a-8ba4-47a7-87e6-f2685fe69e97</Uuid>
+	<Uuid>4fe10751-c399-4752-94b7-30113ad45070</Uuid>
+	<Uuid>c13fe5ac-6466-446e-886a-12df1431b1eb</Uuid>
+	<Uuid>714f9ca2-426e-4bff-8569-2d18f58fdcf8</Uuid>
+	<Uuid>045aeb5f-1087-4ac7-9702-a49404e7f7e8</Uuid>
+	<Uuid>840e9a0a-de98-4b7d-a172-f9bbda2d6b98</Uuid>
+	<Uuid>e342358b-75ed-4812-9376-6043fb6cb473</Uuid>
+	<Uuid>f3d5ccdc-1bb3-466f-871d-f6b92a26cbb4</Uuid>
+	<Uuid>59acb6fb-561c-4038-b722-a596a748b3c7</Uuid>
+	<Uuid>be7e6726-05c0-4228-821d-a8df91aeb5bc</Uuid>
+	<Uuid>df4a6a60-9ce8-4c6c-91c0-ad5a5d732259</Uuid>
+	<Uuid>47491eb9-4606-42bd-8399-125a2b95fded</Uuid>
+	<Uuid>9b2d1306-5d19-439a-8f2c-b144dd7e22fa</Uuid>
+	<Uuid>ef421152-8732-4f97-9acb-c8e9a6890d5e</Uuid>
+	<Uuid>d48f8080-25b1-44f5-8322-7bf2712ff974</Uuid>
+	<Uuid>6c4de826-daad-4cd4-b703-51dfe803e822</Uuid>
+	<Uuid>01af22d6-6889-4e98-a3df-e6eddc40fc92</Uuid>
+	<Uuid>ea3b3dbe-cca2-4bde-957b-feaef7e18789</Uuid>
+	<Uuid>e737c8c6-b526-4f88-b89e-554e205b0614</Uuid>
+	<Uuid>efd24e87-d7f7-425f-9cb0-3ee17c7b2116</Uuid>
+	<Uuid>a62607e6-047e-4910-a1ec-5426bf9283b5</Uuid>
+	<Uuid>64dceb5b-de05-47c7-8e40-e9b293e80d75</Uuid>
+	<Uuid>8d51c652-6aee-4de8-ba03-47b289a13ec5</Uuid>
+	<Uuid>51d7b5ce-5664-4750-b1a0-fabcdc31e49a</Uuid>
+	<Uuid>6522e3af-aa9e-421c-b667-e11db73cd8ca</Uuid>
+	<Uuid>9ac073a0-7abf-4dff-826f-9c44d4780590</Uuid>
+	<Uuid>2da9c21c-adc7-405a-a36e-46fbd9dfcd42</Uuid>
+	<Uuid>fe4d1053-9c84-4221-bac7-cb489a7064ff</Uuid>
+	<Uuid>1f005f88-e6d7-4bdc-81fa-3acf4c89cf64</Uuid>
+	<Uuid>42dc5a7c-d7b1-4653-92b9-9359b46cc2d4</Uuid>
+	<Uuid>e25721a9-34f9-479c-a4c3-31f5ec9e117d</Uuid>
+	<Uuid>506d1de3-06df-4131-9e88-e43f1768e3d8</Uuid>
+	<Uuid>e6625695-25a2-43d0-9056-1e9a1a594b1e</Uuid>
+	<Uuid>91990287-4edf-4e38-aa6c-66d0e906807b</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95312234</Uuid>
+	<Uuid>1737c8c6-b526-4dd8-589e-ee4e205b06f4</Uuid>
+	<Uuid>6a43bef6-8b70-4253-a828-82c3ab399655</Uuid>
+	<Uuid>0a27038a-0f3a-48bb-b235-4a44066a1402</Uuid>
+	<Uuid>0a9ec2c3-5e18-4c0a-a183-fd86d9d9a08b</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95313334</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95313335</Uuid>
+	<Uuid>5b8ebeed-6b58-4c3a-8d5f-0958b1a90ce6</Uuid>
+</ConvertersApplied>
+</AnyLogicWorkspace>

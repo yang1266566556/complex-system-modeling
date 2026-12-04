@@ -1,0 +1,5 @@
+# Verified lane and phase gate check
+
+In Windows AnyLogic 8.9.9 PLE, a 19-movement, 17-active-lane isolated probe passed by joining actual creation, stop-line lane/color, and exit coordinates on car ID. This does not validate unused lanes or a real turn permission. Preserve the rejected candidates: twice visual/open checks alone missed native connector geometry failures. Validate a real pulse through each configured lane/movement, not just graph connectivity or count completion.
+
+In a separate phase probe, lane-specific native stop lines had independent color history. Confirm red/green changes against cumulative model durations; compare observed crossing to a matched isolated route's transit time to identify red gating, and distinguish this from standard delay. An earlier first-car crash returned a nonempty end-time file (21.44 s); always assert the expected end time and expected number of actual events, not simply marker existence. Do not generalize undocumented connector XML from this trial. Real queue calibration and field-equivalent right-turn rules remain separate gates.
