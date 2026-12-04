@@ -1,66 +1,60 @@
 # 复杂系统建模与分析
 
-长安大学《复杂系统建模与分析》课程项目。本仓库收录可独立运行的实验程序、说明文档和结果文件，没有统一的 `main.py`。
+长安大学《复杂系统建模与分析》的课程实验，以及独立整理的交通仿真案例。Python 实验可单独运行；AnyLogic 工程保留原生可编辑模型，报告与实验数据分开索引。
 
-项目目录：`D:\complex system modeling`  
-远程仓库：https://github.com/yang1266566556/complex-system-modeling
+![仓库导览：Python 数值实验、AnyLogic 原生交通模型和可复算结果](docs/media/modeling-overview.svg)
 
-## 环境
+## 从哪里开始
 
-- 解释器：`D:\anaconda\python.exe`（Python 3.12，也是项目原有的 PyCharm 解释器）
-- 依赖：NumPy、Matplotlib、Pillow（用于 GIF）；实验五图形界面另需 Tkinter
-- 当前 Anaconda 环境无需额外安装。若换用全新 Python 环境：
+| 我想做什么 | 入口 | 能看到什么 |
+| --- | --- | --- |
+| 跑 Python 课程实验 | [实验一至四](docs/guide/实验一至四.md) · [小熊猫寻路](docs/guide/实验五_小熊猫寻路.md) | 参数、运行方式、过程图和输出文件 |
+| 运行优化算法对照 | [BP、GA、PSO、SA](docs/guide/PPT算法实验.md) | 独立脚本、默认设置和结果 |
+| 打开或编辑交通模型 | [AnyLogic 模型索引](anylogic/README.md) | 尚宏路—尚苑路、小寨和 T 路口的原生 ALP |
+| 核对交通实验结论 | [T 型交叉口与高架多路口](anylogic/development/traffic-lab/README.md) · [交通课设资料](课设/README.md) | 两套模型入口、构建脚本、对照结果和复算 |
+| 找作业、课件或结果 | [文档地图](docs/README.md) · [结果索引](results/README.md) | 指南、课程材料、作业和运行产物 |
 
-```powershell
-& 'D:\anaconda\python.exe' -m pip install numpy matplotlib pillow
+## Python 实验
+
+| 实验 | 入口 |
+| --- | --- |
+| 01 · Schelling 居住分离 | [experiment_1_schelling.py](experiments/experiment_1_schelling.py) |
+| 02 · 表决与退火 | [experiment_2_voting.py](experiments/experiment_2_voting.py) |
+| 03 · BP 神经网络质量预测 | [experiment_3_bp_network.py](experiments/experiment_3_bp_network.py) |
+| 04 · 遗传算法任务分配 | [experiment_4_genetic_algorithm.py](experiments/experiment_4_genetic_algorithm.py) |
+| 05 · 小熊猫格子世界 | [experiment_5_panda_gridworld.py](experiments/experiment_5_panda_gridworld.py) · [课堂交互演示](小熊猫走网格课堂演示/README.md) |
+
+从仓库根目录运行。建议使用 Python 3.12；交互界面还需要 Tcl/Tk，可用 `python -m tkinter` 检查。
+
+```bash
+python -m pip install numpy matplotlib pillow
+python experiments/experiment_1_schelling.py --no-show
+python experiments/experiment_5_panda_gridworld.py --gui-only
 ```
 
-Tkinter 一般已随该解释器提供，可用 `python -m tkinter` 检查。
+每个实验有自己的入口，无需统一的 `main.py`。第 1 条运行命令仅保存结果，第 2 条打开交互界面。参数见各实验的 `--help`；做随机种子或参数对照时，建议为每次运行指定不同的输出目录。
 
-## 目录结构
+![Schelling 居住分离实验的最终分布](results/01_schelling/schelling.png)
 
-```text
-.
-├── experiments/                          # 五个课程实验的入口脚本
-│   ├── experiment_1_schelling.py        # 实验一：Schelling 居住分离
-│   ├── experiment_2_voting.py           # 实验二：表决与退火
-│   ├── experiment_3_bp_network.py       # 实验三：BP 质量预测
-│   ├── experiment_4_genetic_algorithm.py # 实验四：遗传算法任务分配
-│   ├── experiment_5_panda_gridworld.py   # 实验五：小熊猫寻路
-│   └── panda_gridworld/                 # 实验五的环境、复现、学习与界面
-├── algorithms/                          # PPT 实验：BP / GA / PSO / SA
-├── docs/                                # 全部文档，见 docs/README.md 文档地图
-│   ├── README.md                        # 文档地图（指南 / 作业 / 课程材料导航）
-│   ├── guide/                           # 使用指南（怎么运行、怎么复现）
-│   ├── 课程材料/                        # 课程原始课件
-│   ├── 作业一/ 作业二/ 作业三/            # 各次作业文稿、封面与配图
-├── results/                             # 运行结果（可由脚本再生），见 results/README.md
-├── 课设/                                # 《交通运输综合实验》课程设计（另一门课，自成体系）
-├── 小熊猫走网格课堂演示/                  # 强化学习入门教学包（Tkinter 格子走，见其内 README.md）
-├── 启动小熊猫寻路.cmd                     # 实验五图形界面快捷入口
-├── .gitignore
-└── README.md
-```
+*Schelling 实验示例。图由仓库中的实验脚本生成；完整过程和数据见 [结果索引](results/README.md)。*
 
-作业排版用的中间渲染目录（`_cover_render/` 等）和作业检查缓存 `.report2_qa/` 保留在本地，不纳入版本库。课堂演示文件夹的构建缓存（`.ppt_build/`）与 `__pycache__/` 同样不入库。
+## AnyLogic 交通仿真
 
-## 快速开始
+1. 在 [模型索引](anylogic/README.md) 选择一个案例，下载整个仓库或完整模型目录。
+2. 用 AnyLogic 8.9.9 PLE 打开对应的 `.alp`。模型与同目录的数据和展示资源应一起保留。
+3. 按案例说明运行实验，或直接复算已保存的结果：
 
-| 需求 | 文档 |
-|---|---|
-| 运行实验一至四 | [docs/guide/实验一至四.md](docs/guide/实验一至四.md) |
-| 运行实验五（小熊猫寻路） | [docs/guide/实验五_小熊猫寻路.md](docs/guide/实验五_小熊猫寻路.md) |
-| 运行 PPT 算法实验（BP/GA/PSO/SA） | [docs/guide/PPT算法实验.md](docs/guide/PPT算法实验.md) |
-| 查某次作业文稿 | [docs/README.md](docs/README.md) 文档地图 → 作业一/二/三 |
-| 查运行结果 | [results/README.md](results/README.md) 目录索引与再生命令 |
-| 课设（交通仿真，另一门课） | [课设/README.md](课设/README.md) |
+   ```bash
+   python anylogic/development/traffic-lab/recompute_summary.py
+   ```
 
-## 文档规范
+`anylogic/` 是公开精简版。尚宏路—尚苑路等公开示例使用占位展示资源与合成车流；静态检查不等于原生实跑，示例结果也不能替代原课设验收或用于现场信号部署。旧交通项目和其历史实验材料继续保存在 [课设/](课设/README.md)。
 
-- 新增文档按用途归档：运行说明→`docs/guide/`；某次作业产物→`docs/作业N/`；课程原始材料→`docs/课程材料/`；程序输出→让脚本写 `results/`。
-- 命名：目录与文件用中文用途名，需排序处加 `NN_` 前缀；同文多版本加语义后缀（如 `_多种子修订`）；代码一律 `.py`，摘录用 `.md` 代码块；文件名禁空格与全角括号。
-- 每份指南开头固定三行元信息（适用对象 / 对应入口 / 结果目录）；过时文档移入所在目录的 `_归档/` 并在上层 README 标注替代文档。
+想把原生 ALP 的检查、资源迁移和运行验收流程用到别的项目？见 [AnyLogic 原生建模 Skill](https://github.com/yang1266566556/prototypes/tree/main/skills/anylogic-native-modeling)。
 
-## 依赖
+## 目录约定
 
-NumPy、Matplotlib、Pillow（用于 GIF）。当前 Anaconda 环境无需安装。若换用全新 Python 环境，可运行该解释器的 `-m pip install numpy matplotlib pillow`。
+- `experiments/` 和 `algorithms/`：可独立运行的实验与算法脚本。
+- `docs/` 和 `results/`：指南、作业和实验产物，各有索引。
+- `anylogic/` 和 `课设/`：公开模型、验收说明与历史交通实验。
+- 实验缓存、个人配置、报告排版中间文件与私有原始素材不作为新版交付的一部分。
