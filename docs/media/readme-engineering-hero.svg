@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="title desc">
+<title id="title">复杂系统建模与分析</title><desc id="desc">工程蓝图风格封面。左侧是 Python 数值实验和 AnyLogic 原生模型入口，右侧是路网概念图，不是软件截图。</desc>
+<defs><pattern id="micro" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#aecce2" stroke-opacity=".12"/></pattern><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#bce5de"/></marker></defs>
+<rect x="1" y="1" width="958" height="408" rx="17" fill="#11273d" stroke="#254460" stroke-width="2"/>
+<rect x="497" y="26" width="437" height="356" rx="10" fill="url(#micro)" stroke="#6285a0" stroke-opacity=".64"/>
+<path d="M50 91H451M50 323H451" stroke="#658199"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M528 265H882M670 62V266" stroke="#294960" stroke-width="47"/>
+<path d="M528 265H882M670 62V266" stroke="#8bacbf" stroke-width="2" stroke-dasharray="9 12"/>
+<path d="M544 253H719C764 253 771 213 801 188L892 94" stroke="#439f98" stroke-width="16"/>
+<path d="M544 253H719C764 253 771 213 801 188L892 94" stroke="#c9f1e8" stroke-width="2" stroke-dasharray="8 11"/>
+<path d="M655 81V196M782 266H860" stroke="#bce5de" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="670" cy="265" r="23" stroke="#ffc18b" stroke-width="2"/><circle cx="670" cy="265" r="5" fill="#ffc18b"/>
+<path d="M520 343H910M526 337V349M903 337V349" stroke="#7896ad"/>
+</g>
+<g font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif">
+<text x="50" y="62" fill="#ffc18b" font-size="19" font-weight="700" letter-spacing="2">SYSTEMS MODELING LAB</text>
+<text x="49" y="152" fill="#f7fbff" font-size="52" font-weight="700">复杂系统</text>
+<text x="49" y="217" fill="#f7fbff" font-size="52" font-weight="700">建模与分析</text>
+<text x="51" y="274" fill="#d2e2ef" font-size="25">可编辑模型 · 可复算实验</text>
+<text x="51" y="360" fill="#bde5de" font-size="20" font-weight="700">Python 数值实验 / AnyLogic 交通仿真</text>
+<text x="519" y="370" fill="#d2e2ef" font-size="17">示意图 / 路网与信号</text>
+<text x="910" y="370" text-anchor="end" fill="#ffc18b" font-size="16">FIG. 00</text>
+</g></svg>
