@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="377" viewBox="0 0 900 377" role="img" aria-labelledby="t d">
+<title id="t">复杂系统建模实验路线</title><desc id="d">分别运行 Python 数值实验与 AnyLogic 交通模型。</desc>
+<rect x="1" y="1" width="898" height="375" rx="20" fill="#fbfcff" stroke="#dce3ed" stroke-width="2"/>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#435c84"/></marker></defs>
+<g fill="none" stroke="#435c84" stroke-width="2"><path d="M450 89V119H235V145" marker-end="url(#arr)"/><path d="M235 257V282H450V312" marker-end="url(#arr)"/><path d="M450 89V119H665V145" marker-end="url(#arr)"/><path d="M665 257V282H450V312" /></g>
+<g text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif">
+<rect x="190" y="29" width="520" height="60" rx="12" fill="#1e3a5f"/><text x="450" y="67" fill="#fff" font-size="24" font-weight="700">从研究问题出发</text>
+<rect x="40" y="146" width="390" height="111" rx="12" fill="#d9f4ee" stroke="#435c84" stroke-opacity=".45"/><text x="235" y="181" fill="#1e3a5f" font-size="24" font-weight="700">Python 数值实验</text><text x="235" y="213" fill="#1e3a5f" font-size="18">设置参数与随机种子</text><text x="235" y="239" fill="#1e3a5f" font-size="18">运行脚本，查看曲线与结果</text>
+<rect x="470" y="146" width="390" height="111" rx="12" fill="#e8edff" stroke="#435c84" stroke-opacity=".45"/><text x="665" y="181" fill="#1e3a5f" font-size="24" font-weight="700">AnyLogic 交通仿真</text><text x="665" y="213" fill="#1e3a5f" font-size="18">配置路网、信号与输入</text><text x="665" y="239" fill="#1e3a5f" font-size="18">用 IDE 验收并核对运行日志</text>
+<rect x="245" y="312" width="410" height="46" rx="12" fill="#1e3a5f"/><text x="450" y="342" fill="#fff" font-size="22" font-weight="700">案例文档与可复算结果</text>
+</g></svg>
