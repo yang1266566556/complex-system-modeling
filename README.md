@@ -23,21 +23,9 @@
 
 ## 实验是如何组织的
 
-```mermaid
-flowchart LR
-    Q["选择问题"] --> P["Python：参数与随机种子"]
-    Q --> A["AnyLogic：路网、信号与输入"]
-    P --> E["独立脚本运行"]
-    A --> G["IDE 打开、检查与运行"]
-    E --> F["过程曲线、图表与数据"]
-    G --> K["按案例复核日志与对照结果"]
-    classDef stem fill:#1e3a5f,color:#ffffff,stroke:#44658f
-    classDef python fill:#d9f4ee,color:#143d35,stroke:#319c84
-    classDef traffic fill:#e8edff,color:#263866,stroke:#738ac8
-    class Q stem
-    class P,E,F python
-    class A,G,K traffic
-```
+![复杂系统建模实验路线](docs/media/modeling-workflow.svg)
+
+分别运行 Python 数值实验与 AnyLogic 交通模型。
 
 ## Python 数值实验
 
