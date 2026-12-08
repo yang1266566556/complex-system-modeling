@@ -57,7 +57,10 @@ python experiments/experiment_1_schelling.py --n 45 --rounds 2 --seed 42 --no-sh
 
 ## 实验与文档
 
-![Schelling 实验脚本生成的空间分布与过程结果](results/01_schelling/schelling.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="results/01_schelling/schelling.png">
+  <img src="results/01_schelling/schelling_evolution.gif" alt="Schelling 数值实验原始运行产物：观察居民分布如何从混合逐步转为分聚。" width="720">
+</picture>
 
 *从个体偏好到群体分布：Schelling 过程与结果。* [演化动画](results/01_schelling/schelling_evolution.gif) · [格子世界三次寻路](results/05_panda_gridworld/demo_三次寻路.png) · [全部输出](results/README.md)
 
