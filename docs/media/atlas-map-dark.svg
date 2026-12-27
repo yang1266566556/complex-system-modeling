@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="1200" height="236" role="img" aria-label="双轨实验组织与可复算流水线">
+  <rect x="2" y="2" width="1196" height="232" rx="18" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- Column Headers -->
+  <g font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">
+    <text x="30" y="34">01 · 研究尺度 SCALE</text>
+    <text x="316" y="34">02 · 可执行模型 EXECUTABLE</text>
+    <text x="656" y="34">03 · 复现与校验 VERIFICATION</text>
+    <text x="952" y="34">04 · 归档产出 ARTIFACTS</text>
+  </g>
+  <line x1="28" y1="46" x2="1172" y2="46" stroke="#1E293B" stroke-width="1.2"/>
+
+  <!-- Track 1 Row: Python Complex Systems -->
+  <g transform="translate(28, 60)">
+    <rect x="0" y="0" width="248" height="72" rx="12" fill="#042F2E" fill-opacity="0.7" stroke="#115E59" stroke-width="1.2"/>
+    <text x="16" y="27" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#2DD4BF">轨一 · 涌现与智能算法</text>
+    <text x="16" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#CBD5E1">个体交互 / 启发式优化 / 强化学习</text>
+
+    <path d="M254 36 H274" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="274,32 282,36 274,40" fill="#2DD4BF"/>
+
+    <rect x="286" y="0" width="302" height="72" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <text x="302" y="27" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">experiments/  ·  algorithms/</text>
+    <text x="302" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94A3B8">9 个独立 Python 入口 + 小熊猫 Tkinter 演示</text>
+
+    <path d="M594 36 H614" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="614,32 622,36 614,40" fill="#2DD4BF"/>
+
+    <rect x="626" y="0" width="258" height="72" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <text x="642" y="27" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">--seed 42 / 20261129</text>
+    <text x="642" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94A3B8">固定随机种子、穷举最优校验与课件自动核对</text>
+
+    <path d="M890 36 H910" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="910,32 918,36 910,40" fill="#2DD4BF"/>
+
+    <rect x="922" y="0" width="222" height="72" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <text x="938" y="27" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#2DD4BF">results/  ·  docs/guide/</text>
+    <text x="938" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94A3B8">演化 GIF、Q 表、收敛图与实验指南</text>
+  </g>
+
+  <!-- Track 2 Row: AnyLogic Traffic Simulation -->
+  <g transform="translate(28, 146)">
+    <rect x="0" y="0" width="248" height="72" rx="12" fill="#172554" fill-opacity="0.7" stroke="#1E40AF" stroke-width="1.2"/>
+    <text x="16" y="27" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#38BDF8">轨二 · 城市微观交通流</text>
+    <text x="16" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#CBD5E1">多进口交叉口 / 信号配时 / 3D 高架立交</text>
+
+    <path d="M254 36 H274" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="274,32 282,36 274,40" fill="#38BDF8"/>
+
+    <rect x="286" y="0" width="302" height="72" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <text x="302" y="27" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">anylogic/models/  ·  课设/03_*</text>
+    <text x="302" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94A3B8">原生 .alp 路网工程（尚宏路 / 小寨 / T 路口 / 高架）</text>
+
+    <path d="M594 36 H614" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="614,32 622,36 614,40" fill="#38BDF8"/>
+
+    <rect x="626" y="0" width="258" height="72" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <text x="642" y="27" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">recompute_summary.py</text>
+    <text x="642" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94A3B8">5 种子配对复算 + 原生建模结构校验 Skill</text>
+
+    <path d="M890 36 H910" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="910,32 918,36 910,40" fill="#38BDF8"/>
+
+    <rect x="922" y="0" width="222" height="72" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <text x="938" y="27" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#38BDF8">verified_summary.json</text>
+    <text x="938" y="50" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94A3B8">双指标配对图版、原始 CSV 与建模规范</text>
+  </g>
+</svg>

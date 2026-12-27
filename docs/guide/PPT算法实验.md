@@ -15,13 +15,13 @@
 
 ## 运行
 
-使用项目解释器 `D:\anaconda\python.exe`，无需 main.py。在 PyCharm 中分别右键运行，或：
+无需额外总控入口。在 PyCharm 中分别右键运行，或在仓库根目录下执行：
 
-```powershell
-& 'D:\anaconda\python.exe' 'D:\complex system modeling\algorithms\BP_神经网络.py'
-& 'D:\anaconda\python.exe' 'D:\complex system modeling\algorithms\GA_遗传算法.py'
-& 'D:\anaconda\python.exe' 'D:\complex system modeling\algorithms\PSO_粒子群算法.py'
-& 'D:\anaconda\python.exe' 'D:\complex system modeling\algorithms\SA_模拟退火算法.py'
+```bash
+python algorithms/BP_神经网络.py
+python algorithms/GA_遗传算法.py
+python algorithms/PSO_粒子群算法.py
+python algorithms/SA_模拟退火算法.py
 ```
 
 默认计算、保存结果后，打开实际迭代记录的动画回放；关闭窗口结束。BP 回放 0、100、1000、5000 轮快照；三个优化算法最多回放 61 帧。图窗依赖 Tk 支持。

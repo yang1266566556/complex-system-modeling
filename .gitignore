@@ -47,3 +47,7 @@ _report_render/
 
 # Classroom demo PPT build cache
 小熊猫走网格课堂演示/.ppt_build/
+
+# Local AnyLogic working archive & ad-hoc experiment output runs
+AnyLogic_本地归档/
+runs/

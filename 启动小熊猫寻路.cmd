@@ -9,10 +9,13 @@ if exist "D:\anaconda\python.exe" (
 )
 
 set "DEMO_PYTHON="
+for /f "delims=" %%P in ('python -c "import sys; print(sys.executable)" 2^>nul') do set "DEMO_PYTHON=%%P"
+if defined DEMO_PYTHON goto launch
+
 for /f "delims=" %%P in ('py -3 -c "import sys; print(sys.executable)" 2^>nul') do set "DEMO_PYTHON=%%P"
 if defined DEMO_PYTHON goto launch
 
-echo 未找到 D:\anaconda\python.exe，也未找到 Python 启动器。
+echo 未在 PATH 中找到 python，也未找到 py 启动器或 D:\anaconda\python.exe。
 pause
 exit /b 1
 

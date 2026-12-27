@@ -4,14 +4,14 @@
 
 ## 目录索引与再生命令
 
-| 目录 | 产出者 | 再生命令 |
+| 目录 | 产出者 | 再生命令（仓库根目录执行） |
 |---|---|---|
-| `01_schelling/` | `experiments/experiment_1_schelling.py` | `& 'D:\anaconda\python.exe' 'D:\complex system modeling\experiments\experiment_1_schelling.py' --no-show` |
-| `02_voting/` | `experiments/experiment_2_voting.py` | `& 'D:\anaconda\python.exe' 'D:\complex system modeling\experiments\experiment_2_voting.py' --no-show` |
-| `03_bp_network/` | `experiments/experiment_3_bp_network.py` | `& 'D:\anaconda\python.exe' 'D:\complex system modeling\experiments\experiment_3_bp_network.py' --no-show` |
-| `04_genetic_algorithm/` | `experiments/experiment_4_genetic_algorithm.py` | `& 'D:\anaconda\python.exe' 'D:\complex system modeling\experiments\experiment_4_genetic_algorithm.py' --no-show` |
-| `05_panda_gridworld/` | `experiments/experiment_5_panda_gridworld.py` | `& 'D:\anaconda\python.exe' 'D:\complex system modeling\experiments\experiment_5_panda_gridworld.py' --no-show` |
-| `ppt_algorithms/BP`、`GA`、`PSO`、`SA` | `algorithms/` 下四个脚本 | `& 'D:\anaconda\python.exe' 'D:\complex system modeling\algorithms\BP_神经网络.py' --no-show`（其余同理） |
+| `01_schelling/` | `experiments/experiment_1_schelling.py` | `python experiments/experiment_1_schelling.py --no-show` |
+| `02_voting/` | `experiments/experiment_2_voting.py` | `python experiments/experiment_2_voting.py --no-show` |
+| `03_bp_network/` | `experiments/experiment_3_bp_network.py` | `python experiments/experiment_3_bp_network.py --no-show` |
+| `04_genetic_algorithm/` | `experiments/experiment_4_genetic_algorithm.py` | `python experiments/experiment_4_genetic_algorithm.py --no-show` |
+| `05_panda_gridworld/` | `experiments/experiment_5_panda_gridworld.py` | `python experiments/experiment_5_panda_gridworld.py --no-show` |
+| `ppt_algorithms/BP`、`GA`、`PSO`、`SA` | `algorithms/` 下四个脚本 | `python algorithms/BP_神经网络.py --no-show`（其余同理） |
 
 ## 说明
 
