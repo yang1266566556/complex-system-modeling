@@ -55,30 +55,9 @@ python anylogic/development/traffic-lab/recompute_summary.py
 
 ## System Topology
 
-```mermaid
-flowchart LR
-  subgraph PY["Python 复杂系统与智能算法"]
-    E1["01 Schelling 分聚<br/>02 九邻域表决"]
-    E2["03 BP 质量预测<br/>04 GA 负载均衡<br/>BP/GA/PSO/SA 基准"]
-    E3["05 小熊猫格子世界<br/>Q-Learning + Tkinter GUI"]
-  end
-
-  subgraph AL["AnyLogic 8.9.9 微观交通仿真"]
-    M1["尚宏路—尚苑路<br/>155s / 重分配 / 200s .alp"]
-    M2["小寨多进口路网<br/>可编辑版 / 课程版 .alp"]
-    M3["T 型交叉口 & 高架立交<br/>3D 仿真 + 5 种子配对"]
-  end
-
-  subgraph AU["可复算产出与工具链"]
-    R1["results/<br/>演化 GIF · Q 表 · 指标 JSON"]
-    R2["verified_summary.json<br/>recompute_summary.py"]
-    R3["anylogic-native-modeling<br/>原生 XML 结构校验 Skill"]
-  end
-
-  E1 & E2 & E3 --> R1
-  M1 & M2 --> R3
-  M3 --> R2
-```
+<div align="center">
+  <img src="docs/media/gallery/topology.gif" width="856" alt="Python 复杂系统算法与 AnyLogic 微观交通仿真的双轨验证拓扑图" />
+</div>
 
 ## Experiments & Recipes
 
